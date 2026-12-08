@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blackwoffll · Modelagem 3D para Roblox</title>
-<meta name="description" content="Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio.">
+<title>Blackwoffll · Modelagem 3D e scripts para Roblox</title>
+<meta name="description" content="Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio, e o jogo publicado Pomar do Vale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,6 +61,18 @@ tr.on .see{background:var(--red);border-color:var(--red);color:#fff}
 .ct p{margin:0;max-width:52ch}
 .ct .main{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--red)}
 .ct .main:focus-visible,.cap button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}
+.shot{display:block;border:2px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.gtxt h3{font-size:24px;margin-bottom:8px}
+.gsub{margin:0 0 12px;color:var(--mute)}
+.gtxt ul{margin:0 0 14px;padding-left:18px;font-size:15px}
+.gtxt li{margin-bottom:6px}
+.gnum{margin:0 0 18px;font-size:14px;color:var(--mute)}
+.gnum b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:17px}
+.gtxt .main{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--red)}
+.gtxt .main:focus-visible,.shot:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr);gap:18px}}
 button.lk,button.main{font-family:Inter,system-ui,sans-serif;cursor:pointer}
 button.lk{background:none;color:var(--ink)}
 button.main{font-size:16px}
@@ -75,6 +87,7 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     <a class="name" href="#">Blackwoffll</a>
     <nav class="links" aria-label="Contatos">
       <a class="lk" href="https://www.roblox.com/user.aspx?username=Blackwoffll" target="_blank" rel="noopener">Roblox</a>
+      <a class="lk" href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">Grupo</a>
       <button class="lk copy" type="button" data-copy="alysson2736">Discord: alysson2736</button>
     </nav>
   </header>
@@ -85,9 +98,10 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       <div class="cap"><span id="capname">Foice vermelha · arraste para girar</span><button id="spin" type="button" aria-pressed="true">Pausar</button></div>
     </div>
     <div class="bio">
-      <h1>Modelagem 3D para Roblox</h1>
+      <h1>Modelagem 3D e scripts para Roblox</h1>
       <p class="sub">Modelador 3D para Roblox. Crio armas e acessórios UGC com Blender, IA e Roblox Studio.</p>
-      <p>Cuido do modelo do começo ao fim: da base ao acabamento da malha e da textura, até o acessório passar na validação e encaixar certo no avatar.</p>
+      <p>Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei o jogo Pomar do Vale.</p>
+      <p>Também faço roupas 2D: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">veja todas no meu grupo do Roblox</a>.</p>
     </div>
   </div>
 
@@ -98,6 +112,25 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
         <thead><tr><th>Modelo</th><th class="hide">Ferramentas</th><th class="n">Triângulos</th><th class="n hide">Textura</th><th class="n">3D</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Jogo publicado</h2><span>Criado, programado e publicado por mim</span></div>
+    <div class="game">
+      <a class="shot" href="https://www.roblox.com/games/112151944609493" target="_blank" rel="noopener"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></a>
+      <div class="gtxt">
+        <h3>🌳 Pomar do Vale</h3>
+        <p class="gsub">Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.</p>
+        <ul>
+          <li><b>Fazenda completa:</b> plantio, crescimento, colheita, venda, loja de mudas, inventário, adubo, estufa e expansão de terreno.</li>
+          <li><b>Progresso salvo:</b> economia, melhorias, bônus com amigos, rankings globais e salvamento de dados do jogador.</li>
+          <li><b>Mundo vivo:</b> clima, dia e noite, chuva de frutos, NPC com cutscenes e livros para ler no mapa.</li>
+          <li><b>Feito para todos:</b> layout para celular, modo leve para aparelhos fracos e painel de administração próprio.</li>
+        </ul>
+        <p class="gnum"><b>195</b> scripts · <b>34 mil</b> linhas de Luau · mapa com mais de <b>13 mil</b> peças</p>
+        <a class="main" href="https://www.roblox.com/games/112151944609493" target="_blank" rel="noopener">Jogar no Roblox</a>
+      </div>
     </div>
   </section>
 
