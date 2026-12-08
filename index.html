@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blackwoffll · Modelagem 3D e scripts para Roblox</title>
+<title>Blackwoffll · Modelador 3D e Criador UGC para Roblox</title>
 <meta name="description" content="Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio, e o jogo publicado Pomar do Vale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
    PICTURE the scythe in live 3D inside a simple framed box
    COLOUR white or near-black ground, plain ink, red #d8143a only on links and the active row
    TYPE Space Grotesk headings + Inter text
-   LAYOUT laptop: name row, then 3D box beside short bio; below, works table, services, contact; phone: one column */
+   LAYOUT laptop: label strip (language), name row, then 3D box beside short bio; below, works table, services, contact; phone: one column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c62,#a1a1a8);--line:light-dark(#111111,#f2f2f2);--soft:light-dark(#e6e6e8,#2a2a2e);--red:#d8143a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -23,7 +23,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 18px;border-bottom:2px solid var(--line)}
+.langbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:14px 0 0;font-size:13px;color:var(--mute)}
+.langbar .tag{font:700 11px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;color:var(--mute);margin-right:8px}
+.langbar button{font:600 13px Inter,sans-serif;color:var(--mute);background:none;border:0;padding:6px 2px;min-height:32px;cursor:pointer;text-decoration:none;border-bottom:2px solid transparent}
+.langbar button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+.langbar button:hover{color:var(--ink)}
+.langbar button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0 18px;border-bottom:2px solid var(--line)}
 .name{font:700 22px/1 "Space Grotesk",sans-serif;text-decoration:none}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .lk{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--line);font-weight:600;font-size:14px;text-decoration:none}
@@ -87,12 +93,18 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
 </head>
 <body>
 <div class="wrap">
+  <div class="langbar" role="group" aria-label="Idioma" id="langbar">
+    <span class="tag" data-t="langTag">IDIOMA</span>
+    <button type="button" data-lang="pt" lang="pt-BR" aria-pressed="true">Português</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div>
   <header>
     <a class="name" href="#">Blackwoffll</a>
-    <nav class="links" aria-label="Contatos">
+    <nav class="links" aria-label="Contatos" data-ta="navLabel">
       <a class="lk" href="https://www.roblox.com/user.aspx?username=Blackwoffll" target="_blank" rel="noopener">Roblox</a>
-      <a class="lk" href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">Grupo</a>
-      <button class="lk copy" type="button" data-copy="alysson2736">Discord: alysson2736</button>
+      <a class="lk" href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener" data-t="group">Grupo</a>
+      <button class="lk copy" type="button" data-copy="alysson2736" data-label="discordTop">Discord: alysson2736</button>
     </nav>
   </header>
 
@@ -102,57 +114,57 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       <div class="cap"><span id="capname">Foice vermelha · arraste para girar</span><button id="spin" type="button" aria-pressed="true">Pausar</button></div>
     </div>
     <div class="bio">
-      <h1>Modelagem 3D e scripts para Roblox</h1>
-      <p class="sub">Modelador 3D para Roblox. Crio armas e acessórios UGC com Blender, IA e Roblox Studio.</p>
-      <p>Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei o jogo Pomar do Vale.</p>
-      <p>Também faço roupas 2D: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">veja todas no meu grupo do Roblox</a>.</p>
+      <h1 data-t="h1">Modelagem 3D e scripts para Roblox</h1>
+      <p class="sub" data-t="sub">Modelador 3D para Roblox. Crio armas e acessórios UGC com Blender, IA e Roblox Studio.</p>
+      <p data-t="bio1">Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei o jogo Pomar do Vale.</p>
+      <p data-h="bio2">Também faço roupas 2D: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">veja todas no meu grupo do Roblox</a>.</p>
     </div>
   </div>
 
   <section>
-    <div class="sh"><h2>Trabalhos</h2><span>Clique em um modelo para ver em 3D</span></div>
+    <div class="sh"><h2 data-t="works">Trabalhos</h2><span data-t="worksHint">Clique em um modelo para ver em 3D</span></div>
     <div class="tbl">
       <table>
-        <thead><tr><th>Modelo</th><th class="hide">Ferramentas</th><th class="n">Triângulos</th><th class="n hide">Textura</th><th class="n">3D</th></tr></thead>
+        <thead><tr><th data-t="thModel">Modelo</th><th class="hide" data-t="thTools">Ferramentas</th><th class="n" data-t="thTris">Triângulos</th><th class="n hide" data-t="thTex">Textura</th><th class="n">3D</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
   </section>
 
   <section>
-    <div class="sh"><h2>Jogo publicado</h2><span>Criado, programado e publicado por mim</span></div>
+    <div class="sh"><h2 data-t="gameTitle">Jogo publicado</h2><span data-t="gameHint">Criado, programado e publicado por mim</span></div>
     <div class="game">
-      <button class="shot" type="button" id="shot" aria-label="Ampliar a capa do jogo"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></button>
-      <dialog class="zoom" id="zoom" aria-label="Capa do Pomar do Vale ampliada"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale ampliada"><span>Clique ou aperte Esc para fechar</span></dialog>
+      <button class="shot" type="button" id="shot" aria-label="Ampliar a capa do jogo" data-ta="shotLabel"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" data-talt="shotAlt" width="768" height="456" loading="lazy"></button>
+      <dialog class="zoom" id="zoom" aria-label="Capa do Pomar do Vale ampliada" data-ta="zoomLabel"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale ampliada" data-talt="zoomAlt"><span data-t="zoomClose">Clique ou aperte Esc para fechar</span></dialog>
       <div class="gtxt">
         <h3>🌳 Pomar do Vale</h3>
-        <p class="gsub">Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.</p>
+        <p class="gsub" data-t="gameSub">Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.</p>
         <ul>
-          <li><b>Fazenda completa:</b> plantio, crescimento, colheita, venda, loja de mudas, inventário, adubo, estufa e expansão de terreno.</li>
-          <li><b>Progresso salvo:</b> economia, melhorias, bônus com amigos, rankings globais e salvamento de dados do jogador.</li>
-          <li><b>Mundo vivo:</b> clima, dia e noite, chuva de frutos, NPC com cutscenes e livros para ler no mapa.</li>
-          <li><b>Feito para todos:</b> layout para celular, modo leve para aparelhos fracos e painel de administração próprio.</li>
+          <li data-h="li1"><b>Fazenda completa:</b> plantio, crescimento, colheita, venda, loja de mudas, inventário, adubo, estufa e expansão de terreno.</li>
+          <li data-h="li2"><b>Progresso salvo:</b> economia, melhorias, bônus com amigos, rankings globais e salvamento de dados do jogador.</li>
+          <li data-h="li3"><b>Mundo vivo:</b> clima, dia e noite, chuva de frutos, NPC com cutscenes e livros para ler no mapa.</li>
+          <li data-h="li4"><b>Feito para todos:</b> layout para celular, modo leve para aparelhos fracos e painel de administração próprio.</li>
         </ul>
-        <p class="gnum"><b>195</b> scripts · <b>34 mil</b> linhas de Luau · mapa com mais de <b>13 mil</b> peças</p>
-        <a class="main" href="https://www.roblox.com/games/112151944609493" target="_blank" rel="noopener">Jogar no Roblox</a>
+        <p class="gnum" data-h="gnum"><b>195</b> scripts · <b>34 mil</b> linhas de Luau · mapa com mais de <b>13 mil</b> peças</p>
+        <a class="main" href="https://www.roblox.com/games/112151944609493" target="_blank" rel="noopener" data-t="play">Jogar no Roblox</a>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="sh"><h2>Como eu trabalho</h2><span>Do conceito ao item no jogo</span></div>
+    <div class="sh"><h2 data-t="howTitle">Como eu trabalho</h2><span data-t="howHint">Do conceito ao item no jogo</span></div>
     <div class="svc">
-      <div><h3>1. Base</h3><p>Parto de um conceito e monto a base do modelo, no Roblox Studio ou com ajuda de IA.</p></div>
-      <div><h3>2. Acabamento</h3><p>No Blender fecho buracos, corrijo a malha e as normais e ajusto a textura para ficar viva no jogo.</p></div>
-      <div><h3>3. Pronto para o Roblox</h3><p>Tamanho dentro dos limites do UGC, attachment certo (cintura, costas, mão) e teste no avatar.</p></div>
+      <div><h3 data-t="s1h">1. Base</h3><p data-t="s1p">Parto de um conceito e monto a base do modelo, no Roblox Studio ou com ajuda de IA.</p></div>
+      <div><h3 data-t="s2h">2. Acabamento</h3><p data-t="s2p">No Blender fecho buracos, corrijo a malha e as normais e ajusto a textura para ficar viva no jogo.</p></div>
+      <div><h3 data-t="s3h">3. Pronto para o Roblox</h3><p data-t="s3p">Tamanho dentro dos limites do UGC, attachment certo (cintura, costas, mão) e teste no avatar.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="sh"><h2>Contato</h2></div>
+    <div class="sh"><h2 data-t="contact">Contato</h2></div>
     <div class="ct">
-      <p>Quer conversar sobre um projeto ou uma vaga? Me chama no Discord: <b>alysson2736</b>.</p>
-      <button class="main copy" type="button" data-copy="alysson2736">Copiar Discord</button>
+      <p data-h="contactP">Quer conversar sobre um projeto ou uma vaga? Me chama no Discord: <b>alysson2736</b>.</p>
+      <button class="main copy" type="button" data-copy="alysson2736" data-label="copyBtn">Copiar Discord</button>
     </div>
   </section>
 
@@ -164,18 +176,128 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
+  // ===== Textos em português e inglês =====
+  const TXT = {
+    pt: {
+      htmlLang: 'pt-BR',
+      title: 'Blackwoffll · Modelador 3D e Criador UGC para Roblox',
+      desc: 'Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio, e o jogo publicado Pomar do Vale.',
+      langTag: 'IDIOMA', langGroup: 'Idioma',
+      navLabel: 'Contatos', group: 'Grupo', discordTop: 'Discord: alysson2736',
+      h1: 'Modelagem 3D e scripts para Roblox',
+      sub: 'Modelador 3D para Roblox. Crio armas e acessórios UGC com Blender, IA e Roblox Studio.',
+      bio1: 'Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei o jogo Pomar do Vale.',
+      bio2: 'Também faço roupas 2D: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">veja todas no meu grupo do Roblox</a>.',
+      works: 'Trabalhos', worksHint: 'Clique em um modelo para ver em 3D',
+      thModel: 'Modelo', thTools: 'Ferramentas', thTris: 'Triângulos', thTex: 'Textura',
+      see: 'Ver', drag: 'arraste para girar', pause: 'Pausar', spin: 'Girar',
+      loading3d: 'Carregando o modelo 3D…', loadingOne: (n, kb) => 'Carregando ' + n + '… ' + kb + ' KB',
+      noWebgl: 'Seu navegador não suporta 3D (WebGL).', noViewer: 'Não foi possível carregar o visualizador 3D.',
+      openFail: (n) => 'Não foi possível abrir ' + n + '.',
+      gameTitle: 'Jogo publicado', gameHint: 'Criado, programado e publicado por mim',
+      shotLabel: 'Ampliar a capa do jogo', shotAlt: 'Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos',
+      zoomLabel: 'Capa do Pomar do Vale ampliada', zoomAlt: 'Capa do jogo Pomar do Vale ampliada', zoomClose: 'Clique ou aperte Esc para fechar',
+      gameSub: 'Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.',
+      li1: '<b>Fazenda completa:</b> plantio, crescimento, colheita, venda, loja de mudas, inventário, adubo, estufa e expansão de terreno.',
+      li2: '<b>Progresso salvo:</b> economia, melhorias, bônus com amigos, rankings globais e salvamento de dados do jogador.',
+      li3: '<b>Mundo vivo:</b> clima, dia e noite, chuva de frutos, NPC com cutscenes e livros para ler no mapa.',
+      li4: '<b>Feito para todos:</b> layout para celular, modo leve para aparelhos fracos e painel de administração próprio.',
+      gnum: '<b>195</b> scripts · <b>34 mil</b> linhas de Luau · mapa com mais de <b>13 mil</b> peças',
+      play: 'Jogar no Roblox',
+      howTitle: 'Como eu trabalho', howHint: 'Do conceito ao item no jogo',
+      s1h: '1. Base', s1p: 'Parto de um conceito e monto a base do modelo, no Roblox Studio ou com ajuda de IA.',
+      s2h: '2. Acabamento', s2p: 'No Blender fecho buracos, corrijo a malha e as normais e ajusto a textura para ficar viva no jogo.',
+      s3h: '3. Pronto para o Roblox', s3p: 'Tamanho dentro dos limites do UGC, attachment certo (cintura, costas, mão) e teste no avatar.',
+      contact: 'Contato', contactP: 'Quer conversar sobre um projeto ou uma vaga? Me chama no Discord: <b>alysson2736</b>.',
+      copyBtn: 'Copiar Discord', copied: 'Copiado!',
+      models: {
+        foice: ['Foice vermelha', 'Acessório · costas', 'IA, Blender, Roblox Studio'],
+        espada: ['Espada de gelo carmesim', 'Acessório · cintura', 'IA, Blender, Roblox Studio'],
+        bastao: ['Bastão de natal', 'Acessório · costas', 'IA, Roblox Studio'],
+        chifres: ['Par de chifres', 'Acessório · cabeça', 'Roblox Studio']
+      }
+    },
+    en: {
+      htmlLang: 'en',
+      title: 'Blackwoffll · 3D Modeler and UGC Creator for Roblox',
+      desc: 'Portfolio of Blackwoffll: 3D weapons and accessories for Roblox, made with Blender, AI and Roblox Studio, and the published game Pomar do Vale.',
+      langTag: 'LANGUAGE', langGroup: 'Language',
+      navLabel: 'Contacts', group: 'Group', discordTop: 'Discord: alysson2736',
+      h1: '3D modeling and scripting for Roblox',
+      sub: '3D modeler for Roblox. I make UGC weapons and accessories with Blender, AI and Roblox Studio.',
+      bio1: 'I take a model from start to finish, from mesh and texture until the accessory passes validation. I also code in Luau: I built and published the game Pomar do Vale.',
+      bio2: 'I also make 2D clothing: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">see all of it in my Roblox group</a>.',
+      works: 'Work', worksHint: 'Click a model to view it in 3D',
+      thModel: 'Model', thTools: 'Tools', thTris: 'Triangles', thTex: 'Texture',
+      see: 'View', drag: 'drag to rotate', pause: 'Pause', spin: 'Spin',
+      loading3d: 'Loading the 3D model…', loadingOne: (n, kb) => 'Loading ' + n + '… ' + kb + ' KB',
+      noWebgl: 'Your browser does not support 3D (WebGL).', noViewer: 'Could not load the 3D viewer.',
+      openFail: (n) => 'Could not open ' + n + '.',
+      gameTitle: 'Published game', gameHint: 'Designed, scripted and published by me',
+      shotLabel: 'Enlarge the game cover', shotAlt: 'Pomar do Vale game cover: farms, market stalls and fruit trees in a blocky style',
+      zoomLabel: 'Pomar do Vale cover, enlarged', zoomAlt: 'Pomar do Vale game cover, enlarged', zoomClose: 'Click or press Esc to close',
+      gameSub: 'A farming game on Roblox: plant saplings, harvest fruit, sell at the market and grow your farm.',
+      li1: '<b>Full farming loop:</b> planting, growth, harvesting, selling, a sapling shop, inventory, fertilizer, a greenhouse and land expansion.',
+      li2: '<b>Saved progress:</b> economy, upgrades, friend bonuses, global leaderboards and player data saving.',
+      li3: '<b>Living world:</b> weather, day and night, fruit rain, an NPC with cutscenes and books to read around the map.',
+      li4: '<b>Made for everyone:</b> mobile layout, a lite mode for low-end devices and a custom admin panel.',
+      gnum: '<b>195</b> scripts · <b>34k</b> lines of Luau · a map with over <b>13k</b> parts',
+      play: 'Play on Roblox',
+      howTitle: 'How I work', howHint: 'From concept to in-game item',
+      s1h: '1. Base', s1p: 'I start from a concept and build the base of the model, in Roblox Studio or with help from AI.',
+      s2h: '2. Finishing', s2p: 'In Blender I close holes, fix the mesh and normals, and tune the texture so it looks alive in game.',
+      s3h: '3. Roblox-ready', s3p: 'Size within UGC limits, the right attachment (waist, back, hand) and a test on the avatar.',
+      contact: 'Contact', contactP: 'Want to talk about a project or a job? Message me on Discord: <b>alysson2736</b>.',
+      copyBtn: 'Copy Discord', copied: 'Copied!',
+      models: {
+        foice: ['Red scythe', 'Accessory · back', 'AI, Blender, Roblox Studio'],
+        espada: ['Crimson ice sword', 'Accessory · waist', 'AI, Blender, Roblox Studio'],
+        bastao: ['Christmas staff', 'Accessory · back', 'AI, Roblox Studio'],
+        chifres: ['Pair of horns', 'Accessory · head', 'Roblox Studio']
+      }
+    }
+  };
+
+  const saved = (() => { try { return localStorage.getItem('lang'); } catch (e) { return null; } })();
+  let lang = saved === 'pt' || saved === 'en' ? saved : ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+  const t = (k) => TXT[lang][k];
+  const onLang = []; // partes da página que se redesenham ao trocar de idioma
+
   const models = [
-    { id: 'foice', name: 'Foice vermelha', kind: 'Acessório · costas', tools: 'IA, Blender, Roblox Studio', tris: 3611, tex: '1024 px', file: 'foice.json', glb: true, tilt: -0.25 },
-    { id: 'espada', name: 'Espada de gelo carmesim', kind: 'Acessório · cintura', tools: 'IA, Blender, Roblox Studio', tris: 3683, tex: '1024 px', file: 'espada.json', img: 'espada.png', tilt: 0 },
-    { id: 'bastao', name: 'Bastão de natal', kind: 'Acessório · costas', tools: 'IA, Roblox Studio', tris: 3633, tex: '1024 px', file: 'bastao.json', img: 'bastao.png', tilt: 0 },
-    { id: 'chifres', name: 'Par de chifres', kind: 'Acessório · cabeça', tools: 'Roblox Studio', tris: 3868, tex: '1152 × 1280', file: 'chifres.json', img: 'chifres.png', tilt: 0 }
+    { id: 'foice', tris: 3611, tex: '1024 px', file: 'foice.json', glb: true, tilt: -0.25 },
+    { id: 'espada', tris: 3683, tex: '1024 px', file: 'espada.json', img: 'espada.png', tilt: 0 },
+    { id: 'bastao', tris: 3633, tex: '1024 px', file: 'bastao.json', img: 'bastao.png', tilt: 0 },
+    { id: 'chifres', tris: 3868, tex: '1152 × 1280', file: 'chifres.json', img: 'chifres.png', tilt: 0 }
   ];
+  const mName = (m) => t('models')[m.id][0];
+
+  const applyLang = () => {
+    document.documentElement.lang = t('htmlLang');
+    document.title = t('title');
+    document.querySelector('meta[name=description]').setAttribute('content', t('desc'));
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+    for (const el of document.querySelectorAll('[data-h]')) el.innerHTML = t(el.dataset.h);
+    for (const el of document.querySelectorAll('[data-ta]')) el.setAttribute('aria-label', t(el.dataset.ta));
+    for (const el of document.querySelectorAll('[data-talt]')) el.setAttribute('alt', t(el.dataset.talt));
+    for (const el of document.querySelectorAll('[data-label]')) el.textContent = t(el.dataset.label);
+    document.getElementById('langbar').setAttribute('aria-label', t('langGroup'));
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    for (const f of onLang) f();
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) {
+    b.addEventListener('click', () => {
+      if (b.dataset.lang === lang) return;
+      lang = b.dataset.lang;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      applyLang();
+    });
+  }
+
   for (const b of document.querySelectorAll('button.copy')) {
-    const label = b.textContent;
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiado!'; }
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = t('copied'); }
       catch (e) { b.textContent = 'Discord: ' + b.dataset.copy; }
-      setTimeout(() => { b.textContent = label; }, 1600);
+      setTimeout(() => { b.textContent = t(b.dataset.label); }, 1600);
     });
   }
   const shot = document.getElementById('shot');
@@ -184,26 +306,38 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     shot.addEventListener('click', () => zoom.showModal());
     zoom.addEventListener('click', () => { zoom.close(); shot.focus(); });
   }
-  const fmt = (n) => n.toLocaleString('pt-BR');
+
   const rows = document.getElementById('rows');
-  rows.innerHTML = models.map((m) =>
-    '<tr data-id="' + m.id + '"><td><b>' + m.name + '</b><span class="pill">' + m.kind + '</span></td>' +
-    '<td class="hide">' + m.tools + '</td><td class="n">' + fmt(m.tris) + '</td><td class="n hide">' + m.tex + '</td>' +
-    '<td class="n"><button class="see" type="button" data-id="' + m.id + '">Ver</button></td></tr>').join('');
+  let currentId = 'foice';
+  const drawRows = () => {
+    const fmt = (n) => n.toLocaleString(t('htmlLang'));
+    rows.innerHTML = models.map((m) => {
+      const [name, kind] = t('models')[m.id];
+      return '<tr data-id="' + m.id + '"' + (m.id === currentId ? ' class="on"' : '') + '><td><b>' + name + '</b><span class="pill">' + kind + '</span></td>' +
+        '<td class="hide">Blender, Roblox Studio</td><td class="n">' + fmt(m.tris) + '</td><td class="n hide">' + m.tex + '</td>' +
+        '<td class="n"><button class="see" type="button" data-id="' + m.id + '">' + t('see') + '</button></td></tr>';
+    }).join('');
+  };
+  onLang.push(drawRows);
 
   const box = document.getElementById('box');
   const load = document.getElementById('load');
   const capname = document.getElementById('capname');
   const spinBtn = document.getElementById('spin');
   let auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const setSpin = () => { spinBtn.textContent = auto ? 'Pausar' : 'Girar'; spinBtn.setAttribute('aria-pressed', String(auto)); };
-  setSpin();
-  const showMsg = (msg) => { load.style.display = msg ? 'grid' : 'none'; load.textContent = msg || ''; };
+  const setSpin = () => { spinBtn.textContent = auto ? t('pause') : t('spin'); spinBtn.setAttribute('aria-pressed', String(auto)); };
+  const setCap = () => { const m = models.find((x) => x.id === currentId); capname.textContent = mName(m) + ' · ' + t('drag'); };
+  // a mensagem do quadro 3D é guardada como função para poder ser traduzida na hora
+  let msgFn = () => t('loading3d');
+  const showMsg = (fn) => { msgFn = fn; const s = fn ? fn() : ''; load.style.display = s ? 'grid' : 'none'; load.textContent = s; };
+  onLang.push(setSpin, setCap, () => showMsg(msgFn));
+
+  applyLang();
 
   let renderer = null;
   if (window.THREE && THREE.GLTFLoader) {
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { showMsg('Seu navegador não suporta 3D (WebGL).'); }
-  } else showMsg('Não foi possível carregar o visualizador 3D.');
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { showMsg(() => t('noWebgl')); }
+  } else showMsg(() => t('noViewer'));
 
   if (renderer) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -251,7 +385,7 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       return { pivot, dist };
     };
 
-    const fetchText = async (url, label) => {
+    const fetchText = async (url, m) => {
       const res = await fetch(url);
       if (!res.ok || !res.body) throw new Error('http');
       const reader = res.body.getReader();
@@ -262,13 +396,14 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
         if (done) break;
         parts.push(value);
         got += value.length;
-        showMsg('Carregando ' + label + '… ' + Math.round(got / 1024) + ' KB');
+        const kb = Math.round(got / 1024);
+        showMsg(() => t('loadingOne')(mName(m), kb));
       }
       return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
     };
 
     const build = async (m) => {
-      const text = await fetchText(m.file, m.name);
+      const text = await fetchText(m.file, m);
       const data = JSON.parse(text);
       if (m.glb) {
         const bin = atob(data.data);
@@ -291,8 +426,9 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       const m = models.find((x) => x.id === id);
       if (!m) return;
       const my = ++token;
+      currentId = id;
       for (const tr of rows.querySelectorAll('tr')) tr.classList.toggle('on', tr.dataset.id === id);
-      capname.textContent = m.name + ' · arraste para girar';
+      setCap();
       if (current) { scene.remove(current.pivot); current = null; }
       try {
         if (!cache[id]) cache[id] = frame(await build(m), m.tilt);
@@ -306,9 +442,9 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
         controls.minDistance = d * 0.45;
         controls.maxDistance = d * 2;
         controls.update();
-        showMsg('');
+        showMsg(null);
       } catch (e) {
-        if (my === token) showMsg('Não foi possível abrir ' + m.name + '.');
+        if (my === token) showMsg(() => t('openFail')(mName(m)));
       }
     };
 
