@@ -62,7 +62,11 @@ tr.on .see{background:var(--red);border-color:var(--red);color:#fff}
 .ct .main{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--red)}
 .ct .main:focus-visible,.cap button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}
-.shot{display:block;border:2px solid var(--line)}
+.shot{display:block;width:100%;padding:0;background:none;border:2px solid var(--line);cursor:zoom-in}
+.zoom{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;cursor:zoom-out;text-align:center}
+.zoom::backdrop{background:rgba(0,0,0,.85)}
+.zoom img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;margin:0 auto;border:2px solid #fff}
+.zoom span{display:inline-block;margin-top:10px;color:#fff;font-size:13px}
 .shot img{display:block;width:100%;height:auto}
 .gtxt h3{font-size:24px;margin-bottom:8px}
 .gsub{margin:0 0 12px;color:var(--mute)}
@@ -118,7 +122,8 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
   <section>
     <div class="sh"><h2>Jogo publicado</h2><span>Criado, programado e publicado por mim</span></div>
     <div class="game">
-      <a class="shot" href="https://www.roblox.com/games/112151944609493" target="_blank" rel="noopener"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></a>
+      <button class="shot" type="button" id="shot" aria-label="Ampliar a capa do jogo"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></button>
+      <dialog class="zoom" id="zoom" aria-label="Capa do Pomar do Vale ampliada"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale ampliada"><span>Clique ou aperte Esc para fechar</span></dialog>
       <div class="gtxt">
         <h3>🌳 Pomar do Vale</h3>
         <p class="gsub">Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.</p>
@@ -172,6 +177,12 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       catch (e) { b.textContent = 'Discord: ' + b.dataset.copy; }
       setTimeout(() => { b.textContent = label; }, 1600);
     });
+  }
+  const shot = document.getElementById('shot');
+  const zoom = document.getElementById('zoom');
+  if (shot && zoom && zoom.showModal) {
+    shot.addEventListener('click', () => zoom.showModal());
+    zoom.addEventListener('click', () => { zoom.close(); shot.focus(); });
   }
   const fmt = (n) => n.toLocaleString('pt-BR');
   const rows = document.getElementById('rows');
