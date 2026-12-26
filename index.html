@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blackwoffll · Modelagem 3D e scripts para Roblox</title>
-<meta name="description" content="Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio, e o jogo publicado Pomar do Vale.">
+<meta name="description" content="Portfólio de Blackwoffll: armas e acessórios 3D para Roblox, feitos com Blender, IA e Roblox Studio, e os jogos publicados Bunny Avatar Studio e Pomar do Vale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,6 +28,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .lk{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--line);font-weight:600;font-size:14px;text-decoration:none}
 .lk:hover,.lk:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--soft)}
+.tabs a{padding:14px 0 11px;border-bottom:3px solid transparent;font:700 18px/1.2 "Space Grotesk",sans-serif;color:var(--mute);text-decoration:none}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.tabs a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.games{padding-top:32px}
 .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 0}
 .box{position:relative;border:2px solid var(--line);aspect-ratio:1/1;background:light-dark(#f4f4f5,#151517)}
 .box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
@@ -68,6 +75,7 @@ tr.on .see{background:var(--red);border-color:var(--red);color:#fff}
 .zoom img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;margin:0 auto;border:2px solid #fff}
 .zoom span{display:inline-block;margin-top:10px;color:#fff;font-size:13px}
 .shot img{display:block;width:100%;height:auto}
+.game.next{margin-top:36px;padding-top:36px;border-top:1px solid var(--soft)}
 .gtxt h3{font-size:24px;margin-bottom:8px}
 .gsub{margin:0 0 12px;color:var(--mute)}
 .gtxt ul{margin:0 0 14px;padding-left:18px;font-size:15px}
@@ -88,15 +96,16 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
 <body>
 <div class="wrap">
   <header>
-    <a class="name" href="#">Blackwoffll</a>
+    <a class="name" href="#modelos">Blackwoffll</a>
     <nav class="links" aria-label="Contatos">
       <a class="lk" href="https://www.roblox.com/user.aspx?username=Blackwoffll" target="_blank" rel="noopener">Roblox</a>
       <a class="lk" href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">Grupo</a>
       <button class="lk copy" type="button" data-copy="alysson2736">Discord: alysson2736</button>
     </nav>
   </header>
+  <nav class="tabs" id="tabs" aria-label="Partes do portfólio"><a href="#modelos">Modelos 3D</a><a href="#jogos">Jogos</a></nav>
 
-  <div class="top">
+  <div class="top" data-v="modelos">
     <div class="box" id="box">
       <div class="load" id="load">Carregando o modelo 3D…</div>
       <div class="cap"><span id="capname">Foice vermelha · arraste para girar</span><button id="spin" type="button" aria-pressed="true">Pausar</button></div>
@@ -104,12 +113,12 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     <div class="bio">
       <h1>Modelagem 3D e scripts para Roblox</h1>
       <p class="sub">Modelador 3D para Roblox. Crio armas e acessórios UGC com Blender, IA e Roblox Studio.</p>
-      <p>Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei o jogo Pomar do Vale.</p>
+      <p>Cuido do modelo do começo ao fim, da malha e da textura até o acessório passar na validação. Também programo em Luau: criei e publiquei os jogos Bunny Avatar Studio e Pomar do Vale. <a href="#jogos">Veja os jogos</a>.</p>
       <p>Também faço roupas 2D: <a href="https://www.roblox.com/communities/168188125" target="_blank" rel="noopener">veja todas no meu grupo do Roblox</a>.</p>
     </div>
   </div>
 
-  <section>
+  <section data-v="modelos">
     <div class="sh"><h2>Trabalhos</h2><span>Clique em um modelo para ver em 3D</span></div>
     <div class="tbl">
       <table>
@@ -119,11 +128,28 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     </div>
   </section>
 
-  <section>
-    <div class="sh"><h2>Jogo publicado</h2><span>Criado, programado e publicado por mim</span></div>
+  <section class="games" data-v="jogos">
+    <div class="sh"><h2>Jogos publicados</h2><span>Criados, programados e publicados por mim</span></div>
+    <dialog class="zoom" id="zoom" aria-label="Imagem do jogo ampliada"><img src="pomar.jpg" alt=""><span>Clique ou aperte Esc para fechar</span></dialog>
     <div class="game">
-      <button class="shot" type="button" id="shot" aria-label="Ampliar a capa do jogo"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></button>
-      <dialog class="zoom" id="zoom" aria-label="Capa do Pomar do Vale ampliada"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale ampliada"><span>Clique ou aperte Esc para fechar</span></dialog>
+      <button class="shot" type="button" aria-label="Ampliar a capa do jogo"><img src="bunny.jpg" alt="Capa do jogo Bunny Avatar Studio: dois avatares com roupas de coelho e peças para escolher" width="768" height="432"></button>
+      <div class="gtxt">
+        <h3>🐰 Bunny Avatar Studio</h3>
+        <p class="gsub">Jogo de avatar no Roblox: monte o look, prove em 3D, tire fotos e mostre para os amigos.</p>
+        <ul>
+          <li><b>Catálogo dentro do jogo:</b> busca, filtros, favoritos, carrinho e compra, com prova das peças no próprio avatar.</li>
+          <li><b>Estúdio de fotos:</b> cenários modelados no Blender, luz, filtros, poses e foto em grupo para até 6 pessoas.</li>
+          <li><b>Galeria e perfil:</b> cada jogador posta o look em 3D, recebe curtidas e escolhe se os outros podem usar.</li>
+          <li><b>Jogos de mesa:</b> xadrez, damas, jogo da velha e quatro em linha, com tempo, placar e jogadas conferidas no servidor.</li>
+          <li><b>Dados e segurança:</b> looks, favoritos e configurações salvos, ranking e proteção contra pedidos falsos.</li>
+          <li><b>Feito para todos:</b> layout para celular em pé e deitado, e enfeites distantes escondidos para o mapa ficar leve.</li>
+        </ul>
+        <p class="gnum"><b>83</b> scripts · <b>14 mil</b> linhas de Luau · mapa com mais de <b>6 mil</b> peças</p>
+        <a class="main" href="https://www.roblox.com/games/130202299145699" target="_blank" rel="noopener">Jogar no Roblox</a>
+      </div>
+    </div>
+    <div class="game next">
+      <button class="shot" type="button" aria-label="Ampliar a capa do jogo"><img src="pomar.jpg" alt="Capa do jogo Pomar do Vale: fazendas, barracas e árvores de frutas em estilo de blocos" width="768" height="456" loading="lazy"></button>
       <div class="gtxt">
         <h3>🌳 Pomar do Vale</h3>
         <p class="gsub">Jogo de fazenda no Roblox: plante mudas, colha frutos, venda na feira e faça sua fazenda crescer.</p>
@@ -139,7 +165,7 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     </div>
   </section>
 
-  <section>
+  <section data-v="modelos">
     <div class="sh"><h2>Como eu trabalho</h2><span>Do conceito ao item no jogo</span></div>
     <div class="svc">
       <div><h3>1. Base</h3><p>Parto de um conceito e monto a base do modelo, no Roblox Studio ou com ajuda de IA.</p></div>
@@ -179,11 +205,27 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       setTimeout(() => { b.textContent = label; }, 1600);
     });
   }
-  const shot = document.getElementById('shot');
+  const tabs = document.getElementById('tabs');
+  const go = () => {
+    const v = location.hash === '#jogos' ? 'jogos' : 'modelos';
+    for (const el of document.querySelectorAll('[data-v]')) el.hidden = el.dataset.v !== v;
+    for (const a of tabs.children) {
+      if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+  };
+  addEventListener('hashchange', () => { go(); scrollTo(0, 0); });
+  go();
   const zoom = document.getElementById('zoom');
-  if (shot && zoom && zoom.showModal) {
-    shot.addEventListener('click', () => zoom.showModal());
-    zoom.addEventListener('click', () => { zoom.close(); shot.focus(); });
+  if (zoom && zoom.showModal) {
+    const big = zoom.querySelector('img');
+    for (const shot of document.querySelectorAll('.shot')) {
+      shot.addEventListener('click', () => {
+        const img = shot.querySelector('img');
+        big.src = img.src; big.alt = img.alt;
+        zoom.showModal();
+      });
+    }
+    zoom.addEventListener('click', () => zoom.close());
   }
   const fmt = (n) => n.toLocaleString('pt-BR');
   const rows = document.getElementById('rows');
@@ -226,6 +268,7 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
     controls.autoRotateSpeed = 1.5;
 
     const resize = () => {
+      if (!box.clientWidth) return;
       const w = box.clientWidth, h = Math.max(box.clientHeight - 44, 1);
       renderer.setSize(w, h, false);
       renderer.domElement.style.height = 'calc(100% - 44px)';
@@ -318,7 +361,7 @@ footer{border-top:2px solid var(--line);padding:18px 0 32px;font-size:13px;color
       if (tr) { show(tr.dataset.id); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     });
     spinBtn.addEventListener('click', () => { auto = !auto; controls.autoRotate = auto; setSpin(); });
-    const tick = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick); };
+    const tick = () => { if (box.clientWidth) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(tick); };
     tick();
     show('foice');
   }
